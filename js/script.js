@@ -21,7 +21,17 @@
    ========================================================================== */
 
 // Escreva o código do Bloco 1 abaixo:
+const imputApelido = document.querySelector ("#input-apelido")
+const salvaApelido = document.querySelector ("#btn-salvar-apelido")
+const apelidoSalvo = document.querySelector ("#apelido-salvo")
 
+salvaApelido.addEventListener("click",function(event){
+    const apelido = imputApelido.value.trim()
+  if(apelido !== ""){
+    localStorage.setItem("apelidoUsuario",apelido)
+    apelidoSalvo.textContent = apelido
+  }
+})
 
 
 
