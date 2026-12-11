@@ -32,10 +32,12 @@ salvaApelido.addEventListener("click",function(event){
     apelidoSalvo.textContent = apelido
   }
 })
-
-
-
-
+const apelidoSalvoS = localStorage.getItem("apelidoUsuario")
+if(apelidoSalvoS !== ""){
+  apelidoSalvo.textContent ="Visitante"
+}else{
+  apelidoSalvo.textContent =apelidoSalvoS
+}
 /* ==========================================================================
    BLOCO 2: PREFERÊNCIA DE TEMA & REMOÇÃO DE CHAVES (removeItem)
    ==========================================================================
@@ -53,12 +55,29 @@ salvaApelido.addEventListener("click",function(event){
    ========================================================================== */
 
 // Escreva o código do Bloco 2 abaixo:
+const limparApelido = document.querySelector("#btn-limpar-apelido")
+limparApelido.addEventListener("click",function(){
+  localStorage.removeItem("apelidoUsuario")
+  apelidoSalvo.textContent ="Visitante"
+})
 
+const tema = document.querySelector("#btn-tema")
+const temaSalvo = localStorage.getItem("temaPreferido")
 
+if (temaSalvo === "claro") {
+    document.body.classList.add("tema-claro")
+} else {
+    document.body.classList.remove("tema-claro")
+}
 
+tema.addEventListener("click",function(){
+  document.body.classList.toggle("tema-claro")
+  const temaAtual = document.body.classList.contains("tema-claro")
+  ? "claro" : "escuro"
+  localStorage.setItem("temaPreferido", temaAtual)
+})
 
-
-/* ==========================================================================
+/* =========================================================================
    BLOCO 3: SERIALIZANDO E RESTAURANDO ARRAYS (JSON.stringify & JSON.parse)
    ==========================================================================
    Atividade 3.1: Carregando Notas Salvas
@@ -76,9 +95,39 @@ salvaApelido.addEventListener("click",function(event){
    ========================================================================== */
 
 // Escreva o código do Bloco 3 abaixo:
+const formAnotacao = document.querySelector("#form-anotacao")
+const inputAnotacao = document.querySelector("#input-anotacao")
+const listaAnotacoes = document.querySelector("#lista-anotacoes")
+const totalAnotacoes = document.querySelector("#total-anotacoes")
 
+let minhasNotas = JSON.parse(localStorage.getItem("minhasNotas")) || []
 
+function renderizarNotas() {
+    listaAnotacoes.innerHTML = ""
 
+    minhasNotas.forEach(function(nota) {
+      const li = document.createElement("li")
+      li.textContent = nota
+      listaAnotacoes.appendChild(li)
+    });
+
+    totalAnotacoes.textContent = minhasNotas.length
+}
+
+renderizarNotas()
+
+formAnotacao.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let texto = imputAnotacao.value.trim()
+
+    if (texto !== "") {
+      notasReal.push(texto)
+      localStorage.setItem("minhasNotas", JSON.stringify(notasReal))
+      formAnotacao.reset()
+      renderizarNotas()
+    }
+})
 
 
 /* ==========================================================================
